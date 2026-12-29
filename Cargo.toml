@@ -9,12 +9,17 @@ version = "1.10.2"
 # internal `tracing` events to the `log` facade consumed by `android_logd_logger`
 # (see `init_android_logs`). It has no direct code reference, so `cargo machete`
 # would otherwise flag it as unused.
+# Keep prebindgen in both dependency sections per the capture migration guide.
+# Only build.rs names it directly, so machete flags the regular dependency.
 [package.metadata.cargo-machete]
-ignored = ["tracing"]
+ignored = ["prebindgen", "tracing"]
 
 [dependencies]
 android-logd-logger = "0.4.0"
-prebindgen-proc-macro = { version = "0.5.1", features = ["inline"] }
+prebindgen = { git = "https://github.com/milyin/prebindgen.git", rev = "55586c0c4934047bdfe7e234a3961d4d07b4e717" }
+prebindgen-proc-macro = { git = "https://github.com/milyin/prebindgen.git", rev = "55586c0c4934047bdfe7e234a3961d4d07b4e717", features = [
+  "inline",
+] }
 serde_yaml = "0.9.19"
 tracing = { version = "0.1", features = ["log"] }
 zenoh = { version = "1.10.2", git = "https://github.com/eclipse-zenoh/zenoh.git", branch = "main", features = [
@@ -26,7 +31,7 @@ zenoh = { version = "1.10.2", git = "https://github.com/eclipse-zenoh/zenoh.git"
 zenoh-ext = { version = "1.10.2", git = "https://github.com/eclipse-zenoh/zenoh.git", branch = "main", default-features = false, optional = true }
 
 [build-dependencies]
-prebindgen = "0.5.1"
+prebindgen = { git = "https://github.com/milyin/prebindgen.git", rev = "55586c0c4934047bdfe7e234a3961d4d07b4e717" }
 
 # Feature flags mirror eclipse-zenoh/zenoh-c (forwarding to the `zenoh` crate),
 # with zenoh-c's exact default set. `unstable` / `shared-memory` are OFF by
